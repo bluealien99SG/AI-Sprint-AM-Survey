@@ -1,0 +1,6 @@
+{
+  "name": "Morning Feedback: AI First Sprints",
+  "description": "An interactive digital feedback hub for the Morning AI First Sprints program, charting division metrics and crafting strategic actionable improvements using Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

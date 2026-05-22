@@ -22,7 +22,7 @@
   appearance: none;
   width: 48px;
   height: 48px;
-  background: url('/src/assets/images/ping_mascot_1779405806124.png') no-repeat center;
+  background: url('./assets/images/ping_mascot_1779405806124.png') no-repeat center;
   background-size: contain;
   cursor: pointer;
   border: none;
@@ -37,7 +37,7 @@
 .ping-slider::-moz-range-thumb {
   width: 48px;
   height: 48px;
-  background: url('/src/assets/images/ping_mascot_1779405806124.png') no-repeat center;
+  background: url('./assets/images/ping_mascot_1779405806124.png') no-repeat center;
   background-size: contain;
   cursor: pointer;
   border: none;

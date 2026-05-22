@@ -228,23 +228,19 @@ async function startServer() {
       if (client && comments.length > 0) {
         try {
           const systemInstruction = 
-            "You are an executive feedback strategist for the JCD (Joint Communications Development) Office " +
-            "at MDDI. Analyze user research logs and produce exactly 1-2 sentences of highly impactful, " +
-            "highly specific, professional guidance. Refer to specific division concerns (e.g., REACH or ICO) if they exist. " +
-            "Be positive, pragmatic, and action-oriented. Do NOT mention formatting, data structure, or template variables.";
+            "You are a helpful survey assistant. Review the user feedback comments and key metrics, and produce exactly 1 short, clean, helpful sentence summarizing the most important takeaway or action item for future sessions. Be very direct and positive. Do not mention any prompt details or metadata.";
 
           const textComments = comments.map(c => `[${c.division}]: ${c.text}`).join("\n");
-          const prompt = `Analyze the current feedback logs from Singapore public officers on our 'AI First Sprints'.
-Metrics:
-- Responses: ${count}
-- Confidence Uplift: +${uplift} (Before: ${avgBefore}, After: ${avgAfter})
+          const prompt = `Analyze feedback from Singapore public officers on 'AI First Sprints':
+- Total Responses: ${count}
+- Confidence Uplift: +${uplift}
 - GovTech Sharing Rating: ${govTechAvg}/5.0
-- Vibe Coding 101 Rating: ${vibeAvg}/5.0
+- Vibe Coding Rating: ${vibeAvg}/5.0
 
-Officer Comments:
+Comments:
 ${textComments}
 
-Generate a concise, brilliant actionable insight (1 or 2 sentences maximum) that tells the organizer what is the immediate top priority strategy to scale these AI Sprints.`;
+Provide exactly one concise, brilliant actionable insight sentence.`;
 
           const aiResponse = await client.models.generateContent({
             model: "gemini-3.5-flash",
@@ -262,19 +258,19 @@ Generate a concise, brilliant actionable insight (1 or 2 sentences maximum) that
           console.error("Gemini context analytics skipped, using fallback heuristic: ", gemError.message);
           // Fallback logic
           if (uplift >= 1.2) {
-            aiInsight = `Strong positive momentum identified across ${selectedDivision === "Overall" ? "the whole group" : selectedDivision}! Prioritize organizing structured developer sandbox environments for immediate playground practice.`;
+            aiInsight = `Strong positive momentum across ${selectedDivision}! Focus on offering structured hands-on sandbox sessions.`;
           } else if (vibeAvg > govTechAvg) {
-            aiInsight = `Officers appreciate practical Vibe Coding hands-on templates. Consider shifting future workshops to include extra pair-programming sprints.`;
+            aiInsight = "Session feedback highlights deep interest in Vibe Coding templates and interactive practical exercises.";
           } else {
-            aiInsight = `Confidence uplift is present (+${uplift}). Let's tackle entry barriers by supplying pre-cleared, secure Workspace API integrations in secondary follow-up workshops.`;
+            aiInsight = `Confidence uplift is positive (+${uplift}). Let's reinforce progress with clean boilerplates and pre-cleared templates.`;
           }
         }
       } else {
         // Simple heuristic fallback if Gemini is offline or no reviews
         if (uplift >= 1.2) {
-          aiInsight = `Strong positive momentum identified across ${selectedDivision === "Overall" ? "the whole group" : selectedDivision}! Prioritize organizing structured developer sandboxes to reinforce these skills.`;
+          aiInsight = `Strong positive momentum identified across ${selectedDivision}. organize structured sandbox environments to continue practice.`;
         } else {
-          aiInsight = "Session feedback indicates solid initial interest. Future sprints should prioritize providing easy starter recipes to support divisions showing moderate initial confidence.";
+          aiInsight = "Feedback indicates healthy initial momentum. Future sprints will focus on quick templates and easy starter recipes.";
         }
       }
 

@@ -5,6 +5,8 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import pingMascotImg from "./assets/images/ping_mascot_1779405806124.png";
+import { CelebrationConfetti } from "./components/CelebrationConfetti";
 import {
   Sparkles,
   ArrowRight,
@@ -13,7 +15,6 @@ import {
   TrendingUp,
   Users,
   AlertTriangle,
-  Download,
   MessageSquare,
   Mail,
   Building2,
@@ -50,56 +51,75 @@ interface DashboardMetrics {
 
 const DIVISIONS = ["ICO", "JCC", "JCD", "MD", "PCD", "RDD", "REACH"];
 
-export function MddiLogo({ className = "" }: { className?: string }) {
+export function MddiLogo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const isSm = size === "sm";
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <svg className="h-8 w-auto min-w-[130px]" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Animated ribbon style M */}
-        <path d="M6 32V8L18 20L30 8V32" stroke="url(#mddi-grad1)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Curved architectural style D */}
-        <path d="M42 8H54C61 8 67 14 67 20C67 26 61 32 54 32H42V8Z" fill="url(#mddi-grad2)" />
-        {/* Second D */}
-        <path d="M78 8H90C97 8 103 14 103 20C103 26 97 32 90 32H78V8Z" fill="url(#mddi-grad3)" />
-        {/* Interactive orange dot-capped I bar */}
-        <rect x="114" y="8" width="6" height="24" rx="3" fill="url(#mddi-grad4)" />
+    <div className={`flex items-center ${isSm ? "gap-2" : "gap-3"} ${className}`}>
+      <svg className={`${isSm ? "h-5 min-w-[58px]" : "h-8 min-w-[94px]"} w-auto`} viewBox="0 0 114 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* M Letter Left Facet */}
+        <path d="M 2 6 L 18 22 L 18 34 L 2 34 Z" fill="url(#mddi-new-m-left)" />
+        <path d="M 2 34 L 18 22 L 18 34 Z" fill="#000" fillOpacity="0.15" />
+
+        {/* M Letter Right Facet */}
+        <path d="M 18 22 L 34 6 L 34 34 L 18 34 Z" fill="url(#mddi-new-m-right)" />
+        <path d="M 18 34 L 34 22 L 34 34 Z" fill="#000" fillOpacity="0.15" />
+
+        {/* First D Letter */}
+        <path d="M 38 6 H 50 C 57.7 6 64 12.3 64 20 C 64 27.7 57.7 34 50 34 H 38 Z" fill="url(#mddi-new-d1)" />
+        <path d="M 38 34 L 59 20 L 38 20 Z" fill="#000" fillOpacity="0.15" />
+
+        {/* Second D Letter */}
+        <path d="M 68 6 H 80 C 87.7 6 94 12.3 94 20 C 94 27.7 87.7 34 80 34 H 68 Z" fill="url(#mddi-new-d2)" />
+        <path d="M 68 34 L 89 20 L 68 20 Z" fill="#000" fillOpacity="0.15" />
+
+        {/* I Letter */}
+        <path d="M 98 6 H 112 V 34 H 98 Z" fill="url(#mddi-new-i)" />
+        <path d="M 98 34 L 112 20 L 98 20 Z" fill="#000" fillOpacity="0.15" />
+
         <defs>
-          <linearGradient id="mddi-grad1" x1="6" y1="8" x2="30" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#0D9488" />
-            <stop offset="1" stopColor="#1E40AF" />
+          <linearGradient id="mddi-new-m-left" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#00B18B" />
+            <stop offset="100%" stopColor="#008290" />
           </linearGradient>
-          <linearGradient id="mddi-grad2" x1="42" y1="8" x2="67" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#1D4ED8" />
-            <stop offset="1" stopColor="#7E22CE" />
+          <linearGradient id="mddi-new-m-right" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#00C2E0" />
+            <stop offset="100%" stopColor="#005B94" />
           </linearGradient>
-          <linearGradient id="mddi-grad3" x1="78" y1="8" x2="103" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#A21CAF" />
-            <stop offset="1" stopColor="#EA580C" />
+          <linearGradient id="mddi-new-d1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0A52C5" />
+            <stop offset="100%" stopColor="#009BFF" />
           </linearGradient>
-          <linearGradient id="mddi-grad4" x1="114" y1="8" x2="120" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#F97316" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#EAB308" />
+          <linearGradient id="mddi-new-d2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#8C25B6" />
+            <stop offset="100%" stopColor="#EC1365" />
+          </linearGradient>
+          <linearGradient id="mddi-new-i" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFAE00" />
+            <stop offset="100%" stopColor="#E61C1C" />
           </linearGradient>
         </defs>
       </svg>
-      <div className="flex flex-col text-left leading-tight font-sans">
-        <span className="font-extrabold text-[10px] md:text-[11px] tracking-tight text-[#011E41] uppercase">Ministry of Digital</span>
-        <span className="font-bold text-[8px] md:text-[9px] tracking-wider text-gray-400 uppercase">Development &amp; Info</span>
+      <div className={`flex flex-col text-left font-sans uppercase text-white/90 tracking-wider font-extrabold leading-[1.1] ${isSm ? "text-[6.5px]" : "text-[9px]"}`}>
+        <span>Ministry of</span>
+        <span>Digital Development</span>
+        <span>and Information</span>
       </div>
     </div>
   );
 }
 
-export function GovTechLogo({ className = "" }: { className?: string }) {
+export function GovTechLogo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const isSm = size === "sm";
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
-      <svg className="h-8 w-auto min-w-[34px]" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div className={`flex items-center ${isSm ? "gap-1.5" : "gap-2"} ${className}`}>
+      <svg className={`${isSm ? "h-5 min-w-[20px]" : "h-8 min-w-[34px]"} w-auto`} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M20 3C14 10.5 7 12 3 20C10 22.5 11 30 20 37C26 29.5 33 28 37 20C30 17.5 29 10 20 3Z" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M20 6C15 12.5 9 13.5 5 20C11 22 12 29.5 20 34C25 27.5 31 26.5 35 20C29 18 28 11.5 20 6Z" stroke="#3AC6FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="20" cy="20" r="4.5" fill="#011E41" />
+        <circle cx="20" cy="20" r="4.5" fill="#FFFFFF" />
       </svg>
       <div className="flex flex-col text-left leading-none font-sans">
-        <span className="font-black text-[12px] md:text-[13px] tracking-tight text-[#011E41] uppercase">gov<span className="text-[#37B6FF]">tech</span></span>
-        <span className="font-extrabold text-[7px] tracking-widest text-gray-400 uppercase">Singapore</span>
+        <span className={`font-black ${isSm ? "text-[9px] md:text-[10px]" : "text-[12px] md:text-[13px]"} tracking-tight text-white uppercase`}>gov<span className="text-[#37B6FF]">tech</span></span>
+        <span className={`font-extrabold ${isSm ? "text-[5px]" : "text-[7px]"} tracking-widest text-[#8E96B7] uppercase`}>Singapore</span>
       </div>
     </div>
   );
@@ -107,18 +127,15 @@ export function GovTechLogo({ className = "" }: { className?: string }) {
 
 export function PingSpeechBubble({ text }: { text: string }) {
   return (
-    <div className="flex gap-3 bg-gradient-to-br from-[#FFD200]/10 to-[#FFD200]/5 border border-[#FFD200]/30 rounded-2xl p-4 shadow-xs items-center">
-      <div className="w-12 h-12 bg-white rounded-full border-2 border-white shadow-md relative shrink-0 overflow-hidden flex items-center justify-center">
-        <img 
-          src="/src/assets/images/ping_mascot_1779405806124.png" 
-          alt="Ping Mascot" 
-          className="w-10 h-10 object-contain"
-          referrerPolicy="no-referrer"
-        />
-      </div>
-      <div className="text-left">
-        <span className="text-[8px] font-black uppercase text-[#FFD200] px-2 py-0.5 bg-[#011E41] rounded-full font-mono">Ping Mascot</span>
-        <p className="text-xs text-[#011E41] font-bold leading-relaxed mt-1.5">{text}</p>
+    <div className="flex gap-4 bg-gradient-to-br from-[#FFD200]/10 to-[#FFD200]/5 border border-[#FFD200]/30 rounded-2xl p-4 shadow-xs items-center">
+      <img 
+        src={pingMascotImg} 
+        alt="Ping Mascot" 
+        className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0"
+        referrerPolicy="no-referrer"
+      />
+      <div className="text-left py-1">
+        <p className="text-xs sm:text-sm text-[#011E41] font-bold leading-relaxed">{text}</p>
       </div>
     </div>
   );
@@ -126,7 +143,7 @@ export function PingSpeechBubble({ text }: { text: string }) {
 
 export default function App() {
   // Navigation and mode state
-  const [view, setView] = useState<"survey" | "loading" | "dashboard">("survey");
+  const [view, setView] = useState<"survey" | "loading" | "success" | "dashboard">("survey");
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [surveyStep, setSurveyStep] = useState<number>(0);
 
@@ -237,93 +254,69 @@ export default function App() {
         throw new Error("Local cache database write failed");
       }
 
-      // Briefly hold on the success screen
+      // Transition from loading to success celebration screen
       setTimeout(() => {
-        setSurveyStep(0);
-        // Clear inputs
-        setEmail("");
-        setDivision("");
-        setConfBefore(3);
-        setConfAfter(3);
-        setGovTech(3);
-        setVibe(3);
-        setOverallValue(3);
-        setComments("");
-        setView("dashboard");
-      }, 1500);
+        setView("success");
+      }, 1200);
 
     } catch (err) {
-      // Degrate gracefully to results
+      // Degrate gracefully to results with high fidelity transition
       console.warn("Saving forwarded, viewing pooled metrics.", err);
       setTimeout(() => {
-        setView("dashboard");
+        setView("success");
       }, 1200);
     }
-  };
-
-  const triggerCSVExport = () => {
-    if (!dashboardData || dashboardData.comments.length === 0) {
-      alert("No printable feedback entries accessible for extraction.");
-      return;
-    }
-
-    const headers = ["Division", "Comments / Qualitative Feedback\n"];
-    const rows = dashboardData.comments.map(c => 
-      `"${c.division}","${c.text.replace(/"/g, '""')}"`
-    );
-    
-    const csvContent = "data:text/csv;charset=utf-8," + 
-      encodeURIComponent([headers.join(","), ...rows].join("\n"));
-    
-    const link = document.createElement("a");
-    link.setAttribute("href", csvContent);
-    link.setAttribute("download", `mddi_ai_sprints_report_${dashFilter.toLowerCase()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   return (
     <div id="landing-page" className="min-height-screen bg-[#F4F7FA] text-[#011E41] flex flex-col font-sans selection:bg-[#FFD200] selection:text-[#011E41]">
       
       {/* Top Professional Banner Header */}
-      <header className="py-4 px-6 text-center bg-white border-b border-[#E2E8F0] shadow-xs">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <MddiLogo />
-            <div className="h-6 w-px bg-gray-200 hidden md:block"></div>
-            <GovTechLogo />
-          </div>
-
+      <header className="py-3 px-4 bg-white border-b border-[#E2E8F0] shadow-xs">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <h1 className="text-base md:text-lg font-display font-extrabold text-[#011E41] tracking-tight text-center sm:text-left">
+            AI First Sprint for Info Group
+          </h1>
+          
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => {
-                setView(view === "dashboard" ? "survey" : "dashboard");
-                setSurveyStep(view === "dashboard" ? 0 : 0);
-              }}
-              className="text-xs font-bold px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#011E41] transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              {view === "dashboard" ? "Write Feedback" : "View Live Analytics"}
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            {view === "dashboard" ? (
+              <button
+                onClick={() => {
+                  setView("survey");
+                  setSurveyStep(0);
+                }}
+                className="text-xs font-bold px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#011E41] transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Submit Feedback</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setView("dashboard");
+                }}
+                className="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#011E41] text-[#FFD200] hover:bg-[#011E41]/90 transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+              >
+                <TrendingUp className="w-3.5 h-3.5" />
+                <span>Live Insights</span>
+              </button>
+            )}
 
-            <button
-              onClick={() => setIsAdmin(!isAdmin)}
-              className={`text-xs font-bold px-4 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer ${
-                isAdmin 
-                  ? "bg-[#EF4444] text-white hover:bg-[#DC2626]" 
-                  : "bg-[#011E41] text-[#FFD200] hover:bg-[#011E41]/90"
-              }`}
-            >
-              <Shield className="w-3.5 h-3.5" />
-              {isAdmin ? "Admin Active" : "Admin Login"}
-            </button>
+            {isAdmin && (
+              <button
+                onClick={() => setIsAdmin(false)}
+                className="text-xs font-bold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer bg-red-50 text-[#EF4444] border border-[#EF4444]/20 hover:bg-red-100"
+              >
+                <Shield className="w-3.5 h-3.5" />
+                <span>Admin Active</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
 
       {/* Main Core View Area */}
-      <main className="flex-1 w-full max-w-lg mx-auto px-4 py-8 flex flex-col justify-center">
+      <main className="flex-1 w-full max-w-lg mx-auto px-4 pt-8 pb-3 flex flex-col justify-center">
         
         <AnimatePresence mode="wait">
           
@@ -337,23 +330,88 @@ export default function App() {
               className="bg-white rounded-3xl p-8 shadow-xl text-center flex flex-col items-center justify-center space-y-6"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-[#FFD200]/20 rounded-full blur-xl animate-pulse"></div>
-                <div className="bg-white w-24 h-24 rounded-full border-4 border-white shadow-lg flex items-center justify-center relative z-10 overflow-hidden">
-                  <img 
-                    src="/src/assets/images/ping_mascot_1779405806124.png" 
-                    alt="Ping Mascot" 
-                    className="w-20 h-20 object-contain animate-bounce"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
+                <div className="absolute inset-0 bg-[#FFD200]/20 rounded-full blur-2xl animate-pulse"></div>
+                <img 
+                  src={pingMascotImg} 
+                  alt="Ping Mascot" 
+                  className="w-36 h-36 object-contain animate-bounce relative z-10"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div>
-                <h2 className="text-2xl font-display font-extrabold text-[#011E41]">Saving Appraisal</h2>
-                <p className="text-sm text-gray-500 mt-2 font-mono">Syncing securely with the Joint Office dashboard...</p>
+                <h2 className="text-2xl font-display font-extrabold text-[#011E41]">Processing Responses</h2>
+                <p className="text-sm text-gray-500 mt-2 font-mono">Aggregating sprint feedback and building real-time insights...</p>
               </div>
               <div className="flex items-center gap-2 text-sm text-[#011E41] font-bold bg-[#F4F7FA] px-4 py-2 rounded-xl">
                 <Loader2 className="w-4 h-4 animate-spin text-[#37B6FF]" />
-                <span>Writing response metrics...</span>
+                <span>Generating cohort charts...</span>
+              </div>
+            </motion.div>
+          )}
+
+          {/* ================= SUCCESS CELEBRATION VIEW ================= */}
+          {view === "success" && (
+            <motion.div
+              key="success-screen"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-3xl p-8 shadow-2xl text-center flex flex-col items-center justify-center space-y-6 relative overflow-hidden"
+            >
+              <CelebrationConfetti />
+              
+              <div className="relative">
+                <div className="absolute inset-0 bg-[#FFD200]/25 rounded-full blur-3xl animate-pulse"></div>
+                <motion.img 
+                  src={pingMascotImg} 
+                  alt="Ping Mascot" 
+                  className="w-36 h-36 object-contain relative z-10"
+                  animate={{ 
+                    y: [0, -12, 0],
+                    scale: [1, 1.08, 1],
+                    rotate: [0, 4, -4, 0]
+                  }}
+                  transition={{ 
+                    repeat: Infinity, 
+                    duration: 1.8, 
+                    ease: "easeInOut" 
+                  }}
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-black font-mono uppercase rounded-full tracking-wider">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Survey Submitted!
+                </div>
+                <h2 className="text-2xl md:text-3xl font-display font-extrabold text-[#011E41] tracking-tight leading-tight">
+                  Thank you for your valuable insight!
+                </h2>
+              </div>
+
+              <PingSpeechBubble text="Click on the Live Insights button to see everyone's real-time responses." />
+
+              <div className="w-full pt-1">
+                <button
+                  onClick={() => {
+                    setSurveyStep(0);
+                    // Clear inputs
+                    setEmail("");
+                    setDivision("");
+                    setConfBefore(3);
+                    setConfAfter(3);
+                    setGovTech(3);
+                    setVibe(3);
+                    setOverallValue(3);
+                    setComments("");
+                    setView("dashboard");
+                  }}
+                  className="w-full bg-[#011E41] hover:bg-[#011E41]/90 text-[#FFD200] font-black py-4 px-6 rounded-2xl transition-all shadow-md group flex items-center justify-center gap-2 cursor-pointer text-sm"
+                >
+                  <span>Live Insights</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
               </div>
             </motion.div>
           )}
@@ -397,16 +455,13 @@ export default function App() {
                     exit={{ opacity: 0, x: -20 }}
                     className="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 flex flex-col space-y-6 text-center"
                   >
-                    <div className="mx-auto w-24 h-24 rounded-full flex items-center justify-center border-4 border-white shadow-md relative overflow-hidden bg-white">
+                    <div className="mx-auto relative flex flex-col items-center">
                       <img 
-                        src="/src/assets/images/ping_mascot_1779405806124.png" 
+                        src={pingMascotImg} 
                         alt="Ping Mascot" 
-                        className="w-22 h-22 object-contain"
+                        className="w-36 h-36 object-contain"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute bottom-0 inset-x-0 bg-[#FFD200] text-black text-[9px] uppercase tracking-widest font-extrabold py-0.5 border-t border-white text-center">
-                        Ping
-                      </div>
                     </div>
 
                     <div className="space-y-3">
@@ -415,13 +470,15 @@ export default function App() {
                         <span className="text-[#37B6FF] text-base md:text-lg block mt-1">(26 May 2026) – Morning Survey</span>
                       </h2>
                       <div className="inline-block bg-[#FFD200]/15 text-[#011E41] font-mono text-xs font-bold px-3 py-1.5 rounded-full mt-2 border border-[#FFD200]/30 animate-pulse">
-                        Estimated time: 5 minutes
+                        Estimated time: 3 minutes
                       </div>
                     </div>
 
-                    <p className="text-gray-500 text-sm leading-relaxed mt-2">
-                      Hi there! Thank you for participating in today's sprint. Please share your honest feedback to help our planning team calibrate future tech cohort curricula and tailor resources to your actual workflow.
-                    </p>
+                    <div className="text-gray-500 text-sm leading-relaxed space-y-3 max-w-lg mx-auto text-center">
+                      <p className="font-semibold text-gray-700">
+                        Thank you for being part of today’s AI First Sprint for Info Group!
+                      </p>
+                    </div>
 
                     <button
                       onClick={() => setSurveyStep(1)}
@@ -442,16 +499,6 @@ export default function App() {
                     exit={{ opacity: 0, x: -20 }}
                     className="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 flex flex-col space-y-6"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 bg-[#011E41]/5 rounded-2xl text-[#011E41]">
-                        <Users className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-display font-bold">About Me</h3>
-                        <p className="text-xs text-gray-400">Let's start with a few quick details about yourself.</p>
-                      </div>
-                    </div>
-
                     {validationError && (
                       <div className="p-3 bg-[#EF4444]/10 border-l-4 border-[#EF4444] rounded-xl text-xs text-[#EF4444] font-semibold flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -459,7 +506,7 @@ export default function App() {
                       </div>
                     )}
 
-                    <PingSpeechBubble text="Hello! Let's get acquainted first. Please enter your email address and select the division you belong to so we can group your class logs correctly." />
+                    <PingSpeechBubble text="Hello! Please enter your email address and select the division you belong to so we can group your responses correctly." />
 
                     <div className="space-y-4">
                       {/* Email Input */}
@@ -535,7 +582,6 @@ export default function App() {
                       </div>
                       <div>
                         <h3 className="text-lg font-display font-bold">Expertise Shift</h3>
-                        <p className="text-xs text-gray-400">Rate your confidence level before vs. after today's sprint.</p>
                       </div>
                     </div>
 
@@ -545,8 +591,9 @@ export default function App() {
                       {/* Confidence Before */}
                       <div className="space-y-1 relative">
                         <div className="flex justify-between items-center mb-1">
-                          <label className="text-xs font-black uppercase text-gray-400 tracking-wider">
-                            Confidence to build &amp; deploy before session
+                          <label className="text-xs font-black uppercase text-gray-400 tracking-wider flex flex-wrap items-center gap-1.5">
+                            <span>Confidence to build &amp; deploy</span>
+                            <span className="bg-red-50 text-[#D93025] hover:bg-red-100 font-extrabold px-2 py-0.5 rounded border border-red-200 text-[10px] tracking-normal inline-block">BEFORE SESSION</span>
                           </label>
                           <span className="text-lg font-black text-[#011E41] font-mono px-2 py-0.5 bg-gray-100 rounded-lg">
                             {confBefore}
@@ -570,8 +617,9 @@ export default function App() {
                       {/* Confidence After */}
                       <div className="space-y-1 relative">
                         <div className="flex justify-between items-center mb-1">
-                          <label className="text-xs font-black uppercase text-gray-400 tracking-wider">
-                            Confidence to build &amp; deploy after session
+                          <label className="text-xs font-black uppercase text-gray-400 tracking-wider flex flex-wrap items-center gap-1.5">
+                            <span>Confidence to build &amp; deploy</span>
+                            <span className="bg-emerald-50 text-[#137333] hover:bg-emerald-100 font-extrabold px-2 py-0.5 rounded border border-emerald-200 text-[10px] tracking-normal inline-block">AFTER SESSION</span>
                           </label>
                           <span className="text-lg font-black text-[#011E41] font-mono px-2 py-0.5 bg-[#FFD200] rounded-lg">
                             {confAfter}
@@ -624,7 +672,6 @@ export default function App() {
                       </div>
                       <div>
                         <h3 className="text-lg font-display font-bold">Learning Effectiveness</h3>
-                        <p className="text-xs text-gray-400">Please rate the morning's learning segments.</p>
                       </div>
                     </div>
 
@@ -739,8 +786,7 @@ export default function App() {
                         <MessageSquare className="w-6 h-6 text-[#011E41]" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-display font-bold">Any other comments/feedback?</h3>
-                        <p className="text-xs text-gray-400">Your honest thoughts help us craft future sessions.</p>
+                        <h3 className="text-lg font-display font-bold">Other Comments</h3>
                       </div>
                     </div>
 
@@ -751,7 +797,7 @@ export default function App() {
                       </div>
                     )}
 
-                    <PingSpeechBubble text="Thank you so much for your feedback! JCD planners and the team study these remarks closely to calibrate our cohort curriculum." />
+                    <PingSpeechBubble text="Do share with us any other feedback" />
 
                     <div className="space-y-2">
                       <label className="text-xs font-black text-gray-400 uppercase tracking-widest block">The session was helpful because… <span className="text-[#EF4444]">*</span></label>
@@ -804,9 +850,8 @@ export default function App() {
                 <div>
                   <h2 className="text-xl font-display font-black tracking-tight flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-[#37B6FF]" />
-                    Appraisal Dashboard
+                    Live Insights
                   </h2>
-                  <p className="text-xs text-gray-400">Aggregated results from morning sessions</p>
                 </div>
 
                 <div className="relative w-full sm:w-auto">
@@ -815,10 +860,10 @@ export default function App() {
                     onChange={(e) => setDashFilter(e.target.value)}
                     className="w-full sm:w-auto pl-4 pr-10 py-2 bg-white border-2 border-gray-100 rounded-xl font-bold text-xs text-[#011E41] outline-hidden shadow-xs cursor-pointer appearance-none"
                   >
-                    <option value="Overall">Overall Group Results</option>
+                    <option value="Overall">Overall</option>
                     {DIVISIONS.map((div) => (
                       <option key={div} value={div}>
-                        {div} Station Results
+                        {div}
                       </option>
                     ))}
                   </select>
@@ -835,7 +880,7 @@ export default function App() {
                 <div className="flex items-center justify-between text-[#FFD200]">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
-                    <span className="text-[10px] font-black uppercase tracking-widest font-mono">Top Strategic AI Insight</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest font-mono">AI Insights</span>
                   </div>
                   <span className="text-[9px] bg-white/10 text-white font-mono px-2 py-0.5 rounded-full font-bold uppercase">
                     Gemini 3.5 Active
@@ -853,8 +898,7 @@ export default function App() {
                   </p>
                 )}
                 
-                <div className="pt-2 text-[9px] text-[#FFD200]/80 font-mono flex items-center justify-between">
-                  <span>Planners JCD Strategy Module</span>
+                <div className="pt-2 text-[9px] text-[#FFD200]/80 font-mono flex items-center justify-end">
                   <button 
                     onClick={() => fetchDashboardMetrics(dashFilter)}
                     className="hover:text-white transition-colors flex items-center gap-1 font-bold"
@@ -990,17 +1034,16 @@ export default function App() {
                                 {dashboardData.count}
                               </span>
                             </div>
-                            <span className="text-[9px] text-[#37B6FF] font-bold">Feedback active</span>
                           </div>
 
                           <div className={`bg-white rounded-2xl p-5 shadow-xs border border-gray-100 text-center flex flex-col justify-between relative overflow-hidden ${isAdmin ? "" : "opacity-50"}`}>
                             {!isAdmin && (
                               <div className="absolute inset-0 bg-[#F4F7FA]/75 flex flex-col items-center justify-center p-2 text-center text-[10px] font-bold z-10">
                                 <Shield className="w-4 h-4 text-gray-400 mb-1" />
-                                <span>Planners only</span>
+                                <span>For Admin</span>
                               </div>
                             )}
-                            <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest block font-mono text-center">Urgent Follow-ups</span>
+                            <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest block font-mono text-center">Follow-up</span>
                             <div className="my-2 flex justify-center items-center gap-2">
                               <AlertTriangle className="w-5 h-5 text-[#EF4444]" />
                               <span className="text-3xl font-display font-black text-[#EF4444]">
@@ -1020,12 +1063,8 @@ export default function App() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="bg-white rounded-3xl p-6 shadow-xs border border-gray-100 space-y-6"
+                        className="bg-white rounded-3xl p-6 shadow-xs border border-gray-100"
                       >
-                        <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 font-mono block">
-                          Syllabus utility index evaluation
-                        </span>
-
                         <div className="space-y-6">
                           {/* GovTech team evaluation progress */}
                           <div className="space-y-2">
@@ -1075,10 +1114,6 @@ export default function App() {
                             </div>
                           </div>
                         </div>
-
-                        <p className="text-[10px] leading-relaxed text-gray-400 mt-2 font-mono">
-                          Computed in real-time from active officer digital logs. Dynamic average displays actual syllabus utility across selected divisions.
-                        </p>
                       </motion.div>
                     )}
 
@@ -1117,20 +1152,6 @@ export default function App() {
                 )}
               </AnimatePresence>
 
-              {/* CSV Export available to both standard and admin screens for verification */}
-              <div className="flex flex-col items-center justify-center space-y-2 pt-2">
-                <button
-                  onClick={triggerCSVExport}
-                  className="w-full bg-[#011E41]/5 hover:bg-[#011E41]/10 text-[#011E41] font-bold py-3 px-4 rounded-xl border border-dashed border-[#011E41]/25 transition-all text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download CSV Audit Report</span>
-                </button>
-                <span className="text-[9px] text-[#011E41]/50 font-mono text-center">
-                  MDDI planners are authorized to export CSV data files for local report assembly.
-                </span>
-              </div>
-
             </motion.div>
           )}
 
@@ -1138,32 +1159,18 @@ export default function App() {
 
       </main>
 
-      {/* Styled Double Partner Logo Footer */}
-      <footer className="bg-[#060B28] text-[#8E96B7] py-10 px-6 mt-12 border-t-2 border-[#FFD200]/20">
-        <div className="max-w-xl mx-auto text-center space-y-6">
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <div className="bg-white/95 px-4 py-2 rounded-2xl shadow-md border border-gray-100 flex items-center justify-center min-h-[46px]">
-              <MddiLogo />
-            </div>
-            <span className="text-xs font-mono lowercase tracking-wide text-[#8E96B7]/60">in joint partnership with</span>
-            <div className="bg-white/95 px-4 py-2 rounded-2xl shadow-md border border-gray-100 flex items-center justify-center min-h-[46px]">
-              <GovTechLogo />
-            </div>
+      {/* Clean Compact Footer */}
+      <footer className="bg-[#060B28] text-[#8E96B7] py-6 px-4 mt-3 border-t border-[#FFD200]/10">
+        <div className="max-w-2xl mx-auto text-center space-y-4 animate-fadeIn">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-[#8E96B7] select-none">
+            <MddiLogo size="sm" />
+            <span className="text-[10px] font-medium text-[#8E96B7]/35 uppercase tracking-wider hidden sm:inline">|</span>
+            <span className="text-[8px] font-black text-[#8E96B7]/40 uppercase tracking-widest sm:hidden">In Collaboration With</span>
+            <GovTechLogo size="sm" />
           </div>
-
-          <p className="text-[11px] leading-relaxed max-w-sm mx-auto text-[#8E96B7]/80">
-            This interactive feedback console was built using Google AI Studio by the JCD &amp; Joint Communications Development Office. No external contractor was engaged in its development or delivery.
+          <p className="text-[10px] leading-normal text-[#8E96B7]/50 font-sans max-w-md mx-auto">
+            This interactive feedback console was built using Google AI Studio by Joint Communications Development Office.
           </p>
-
-          <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-[#8E96B7]/60">
-            <span>&copy; 2026 MDDI Government of Singapore</span>
-            <div className="flex gap-4">
-              <span>Security Classification: Restricted</span>
-              <span>Intranet Zone</span>
-            </div>
-          </div>
-
         </div>
       </footer>
       
